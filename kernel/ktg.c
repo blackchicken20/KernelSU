@@ -521,7 +521,8 @@ int get_vision_elf_list() {
     return 0;
 }
 
-bool get_context() {
+bool get_context()
+{
     if (GameContext.pid > 0) {
         uintptr_t context = 0;
         bool b_read = read_process_memory(GameContext.pid, GameContext.bss_base + 0x450, &context, sizeof(uintptr_t));
