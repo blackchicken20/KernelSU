@@ -524,7 +524,7 @@ int get_vision_elf_list() {
 bool get_context() {
     if (GameContext.pid > 0) {
         uintptr_t context = 0;
-        bool b_read = read_process_memory(GameContext.pid, GameContext.bss_base + 0x430, &context, sizeof(uintptr_t));
+        bool b_read = read_process_memory(GameContext.pid, GameContext.bss_base + 0x450, &context, sizeof(uintptr_t));
         if (!b_read || !context)
             return false;
 
@@ -791,10 +791,10 @@ bool isHero(int obj_id) {
 
 bool isJungle(int obj_id) {
     int JungleList[] = {
-            6008, 6010, 6011, 6013,
-            60132, 6050, 6051, 41,
-            6027, 410, 6054, 60541,
-            6052, 6053,
+            266008, 266010, 266011, 266013,
+            2660132, 266050, 266051, 1641,
+            166027, 16410, 266054, 2660541,
+            266052, 266053,
     };
 
     for (int i = 0; i < (sizeof(JungleList) / sizeof(int)); i++) {
